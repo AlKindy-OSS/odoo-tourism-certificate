@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_tourism_form" model="ir.ui.view">
+        <field name="name">product.template.tourism.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales']" position="after">
+                <page string="اعتماد البرنامج السياحي" name="tourism_certificate">
+                    <group>
+                        <group string="معلومات الاعتماد">
+                            <field name="tourism_certificate_number" placeholder="أدخل رقم الاعتماد"/>
+                            <field name="tourism_certificate_pdf" filename="tourism_certificate_pdf_name"/>
+                            <field name="tourism_certificate_pdf_name" invisible="1"/>
+                        </group>
+                        <group string="ملاحظات">
+                            <div class="alert alert-info" role="alert">
+                                <h4 class="alert-heading">
+                                    <i class="fa fa-info-circle"/> معلومات
+                                </h4>
+                                <p>
+                                    • أدخل رقم الاعتماد الصادر من وزارة السياحة
+                                    <br/>
+                                    • ارفع ملف PDF أو صورة للاعتماد
+                                    <br/>
+                                    • سيظهر رقم الاعتماد في صفحة المنتج على الموقع
+                                    <br/>
+                                    • عند الضغط على الرقم ستظهر نافذة لعرض الملف
+                                </p>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

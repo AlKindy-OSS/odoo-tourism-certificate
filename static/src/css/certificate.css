@@ -1,0 +1,88 @@
+/* Tourism Certificate Styles */
+
+.tourism-certificate-info {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.tourism-cert-link {
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tourism-cert-link:hover {
+    text-decoration: underline;
+}
+
+/* Modal styles */
+.cert-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-modal-content {
+    position: relative;
+    max-width: 95%;
+    max-height: 95vh;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cert-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-modal-close:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+.cert-modal-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.cert-modal-iframe {
+    width: 90vw;
+    height: 90vh;
+    border: none;
+    background: white;
+}
+
+.cert-modal-header {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cert-modal-title {
+    margin: 0;
+    font-size: 16px;
+}
