@@ -7,15 +7,15 @@ class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
     tourism_certificate_number = fields.Char(
-        string='رقم اعتماد البرنامج السياحي',
-        help='رقم الاعتماد الصادر من هيئة السياحة',
+        string='Tourism Certificate Number',
+        help='Certificate number issued by the Tourism Authority',
     )
-    
+
     tourism_certificate_pdf = fields.Binary(
-        string='ملف الاعتماد',
-        help='ملف PDF أو صورة للاعتماد',
+        string='Certificate File',
+        help='PDF file or image of the certificate',
     )
-    
+
     tourism_certificate_pdf_name = fields.Char(
-        string='اسم الملف',
+        string='File Name',
     )

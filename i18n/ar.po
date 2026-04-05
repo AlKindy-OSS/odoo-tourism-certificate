@@ -1,0 +1,115 @@
+# Translation of Odoo Server.
+# This file contains the Arabic translation for the tourism_certificate module.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Last-Translator: Kindi <dev@kindi.sa>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: tourism_certificate
+#: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_number
+msgid "Tourism Certificate Number"
+msgstr "رقم اعتماد البرنامج السياحي"
+
+#. module: tourism_certificate
+#: model:ir.model.fields,help:tourism_certificate.field_product_template__tourism_certificate_number
+msgid "Certificate number issued by the Tourism Authority"
+msgstr "رقم الاعتماد الصادر من هيئة السياحة"
+
+#. module: tourism_certificate
+#: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_pdf
+msgid "Certificate File"
+msgstr "ملف الاعتماد"
+
+#. module: tourism_certificate
+#: model:ir.model.fields,help:tourism_certificate.field_product_template__tourism_certificate_pdf
+msgid "PDF file or image of the certificate"
+msgstr "ملف PDF أو صورة للاعتماد"
+
+#. module: tourism_certificate
+#: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_pdf_name
+msgid "File Name"
+msgstr "اسم الملف"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Tourism Certificate"
+msgstr "اعتماد البرنامج السياحي"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Certificate Information"
+msgstr "معلومات الاعتماد"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Enter certificate number"
+msgstr "أدخل رقم الاعتماد"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Information"
+msgstr "معلومات"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Enter the certificate number issued by the Ministry of Tourism"
+msgstr "أدخل رقم الاعتماد الصادر من وزارة السياحة"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Upload a PDF or image file of the certificate"
+msgstr "ارفع ملف PDF أو صورة للاعتماد"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "The certificate number will appear on the product page on the website"
+msgstr "سيظهر رقم الاعتماد في صفحة المنتج على الموقع"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Clicking the number will open a window to view the file"
+msgstr "عند الضغط على الرقم ستظهر نافذة لعرض الملف"
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_tourism_certificate_display
+msgid "Tourism Certificate: "
+msgstr "رقم الاعتماد السياحي: "
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Error loading image"
+msgstr "خطأ في تحميل الصورة"
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Loading..."
+msgstr "جاري التحميل..."
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Loading document..."
+msgstr "جاري تحميل المستند..."

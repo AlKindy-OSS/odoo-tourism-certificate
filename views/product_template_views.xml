@@ -6,26 +6,25 @@
         <field name="inherit_id" ref="product.product_template_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='sales']" position="after">
-                <page string="اعتماد البرنامج السياحي" name="tourism_certificate">
+                <page string="Tourism Certificate" name="tourism_certificate">
                     <group>
-                        <group string="معلومات الاعتماد">
-                            <field name="tourism_certificate_number" placeholder="أدخل رقم الاعتماد"/>
+                        <group string="Certificate Information">
+                            <field name="tourism_certificate_number" placeholder="Enter certificate number"/>
                             <field name="tourism_certificate_pdf" filename="tourism_certificate_pdf_name"/>
                             <field name="tourism_certificate_pdf_name" invisible="1"/>
                         </group>
-                        <group string="ملاحظات">
+                        <group string="Notes">
                             <div class="alert alert-info" role="alert">
                                 <h4 class="alert-heading">
-                                    <i class="fa fa-info-circle"/> معلومات
+                                    <i class="fa fa-info-circle"/> Information
                                 </h4>
                                 <p>
-                                    • أدخل رقم الاعتماد الصادر من وزارة السياحة
-                                    <br/>
-                                    • ارفع ملف PDF أو صورة للاعتماد
-                                    <br/>
-                                    • سيظهر رقم الاعتماد في صفحة المنتج على الموقع
-                                    <br/>
-                                    • عند الضغط على الرقم ستظهر نافذة لعرض الملف
+                                    <ul>
+                                        <li>Enter the certificate number issued by the Ministry of Tourism</li>
+                                        <li>Upload a PDF or image file of the certificate</li>
+                                        <li>The certificate number will appear on the product page on the website</li>
+                                        <li>Clicking the number will open a window to view the file</li>
+                                    </ul>
                                 </p>
                             </div>
                         </group>

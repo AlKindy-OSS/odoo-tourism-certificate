@@ -1,109 +1,363 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>اعتماد البرنامج السياحي</title>
+    <title>Tourism Certificate | اعتماد البرنامج السياحي</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            line-height: 1.8;
             color: #333;
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
             padding: 20px;
+            background: #fff;
         }
+
+        /* Language Toggle */
+        .lang-toggle {
+            text-align: center;
+            margin-bottom: 24px;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 12px 0;
+            z-index: 10;
+            border-bottom: 1px solid #eee;
+        }
+        .lang-toggle button {
+            padding: 8px 24px;
+            margin: 0 6px;
+            border: 2px solid #1976D2;
+            background: white;
+            color: #1976D2;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .lang-toggle button.active {
+            background: #1976D2;
+            color: white;
+        }
+        .lang-toggle button:hover {
+            background: #1565C0;
+            color: white;
+        }
+
+        /* Content sections */
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
+        .lang-ar { direction: rtl; text-align: right; }
+        .lang-en { direction: ltr; text-align: left; }
+
+        /* Banner */
+        .banner {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Typography */
         h1 {
-            color: #007bff;
-            border-bottom: 3px solid #007bff;
-            padding-bottom: 10px;
+            color: #1565C0;
+            border-bottom: 3px solid #1976D2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 28px;
         }
         h2 {
-            color: #0056b3;
+            color: #1976D2;
             margin-top: 30px;
+            margin-bottom: 14px;
+            font-size: 22px;
         }
+        h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        /* Feature boxes */
         .feature {
             background: #f8f9fa;
-            padding: 15px;
-            border-right: 4px solid #007bff;
-            margin: 15px 0;
+            padding: 18px 20px;
+            margin: 16px 0;
+            border-radius: 8px;
+            border-left: 4px solid #1976D2;
         }
+        .lang-ar .feature {
+            border-left: none;
+            border-right: 4px solid #1976D2;
+        }
+
+        /* Highlight box */
         .highlight {
-            background: #e7f3ff;
-            padding: 20px;
-            border-radius: 5px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px 24px;
+            border-radius: 10px;
+            margin: 24px 0;
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            padding: 4px 0;
+            position: relative;
+            padding-left: 24px;
+        }
+        .lang-ar ul li {
+            padding-left: 0;
+            padding-right: 24px;
+        }
+        ul li::before {
+            content: "\2713";
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .lang-ar ul li::before {
+            left: auto;
+            right: 0;
+        }
+
+        ol {
+            padding-left: 24px;
+        }
+        .lang-ar ol {
+            padding-left: 0;
+            padding-right: 24px;
+        }
+        ol li {
+            padding: 4px 0;
+        }
+
+        /* Info box */
+        .info-box {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 8px;
+            padding: 16px 20px;
             margin: 20px 0;
         }
-        ul {
-            list-style-type: none;
-            padding-right: 0;
+
+        /* Compatibility badge */
+        .badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
         }
-        ul li:before {
-            content: "✓ ";
-            color: #28a745;
-            font-weight: bold;
-            margin-left: 10px;
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #666;
         }
     </style>
 </head>
 <body>
-    <h1>🏆 اعتماد البرنامج السياحي</h1>
-    
+
+<!-- Language Toggle Button -->
+<div class="lang-toggle">
+    <button id="btn-en" class="active" onclick="switchLang('en')">English</button>
+    <button id="btn-ar" onclick="switchLang('ar')">العربية</button>
+</div>
+
+<!-- ==================== ENGLISH SECTION ==================== -->
+<div id="section-en" class="lang-section lang-en active">
+
+    <img src="banner.png" alt="Tourism Certificate Module" class="banner">
+
+    <h1>Tourism Certificate</h1>
+
     <div class="highlight">
-        <h3>📝 الوصف</h3>
+        <h3>Description</h3>
+        <p>
+            A specialized module for managing and displaying tourism program certificates
+            on your e-commerce store. Add certification numbers and PDF certificate files
+            to products and display them professionally to customers.
+        </p>
+    </div>
+
+    <h2>Key Features</h2>
+
+    <div class="feature">
+        <h3>Backend (Control Panel)</h3>
+        <ul>
+            <li>Add a tourism certificate number to each product</li>
+            <li>Upload a PDF or image file of the certificate</li>
+            <li>Easy-to-use interface integrated with the product form</li>
+            <li>New dedicated tab in the product form</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h3>Frontend (Website)</h3>
+        <ul>
+            <li>Display certificate information on the product page</li>
+            <li>Clickable certificate number opens a modal viewer</li>
+            <li>Supports PDF documents and image files</li>
+            <li>Professional and responsive design for all devices</li>
+            <li>RTL (Arabic) and LTR (English) layout support</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h3>Security &amp; Quality</h3>
+        <ul>
+            <li>XSS-safe modal viewer using secure DOM APIs</li>
+            <li>URL validation for certificate file access</li>
+            <li>Built with Odoo 19 publicWidget patterns</li>
+            <li>Full bilingual support (Arabic &amp; English)</li>
+        </ul>
+    </div>
+
+    <h2>Installation</h2>
+    <ol>
+        <li>Copy the module folder to your Odoo addons directory</li>
+        <li>Restart the Odoo server</li>
+        <li>Update the apps list</li>
+        <li>Search for "Tourism Certificate" and install it</li>
+    </ol>
+
+    <h2>How to Use</h2>
+    <ol>
+        <li>Go to Sales &gt; Products</li>
+        <li>Open the desired product</li>
+        <li>Navigate to the "Tourism Certificate" tab</li>
+        <li>Enter the certificate number and upload the PDF file</li>
+        <li>Save changes</li>
+        <li>Visit the product page on the website to see the certificate</li>
+    </ol>
+
+    <div class="info-box">
+        <strong>Note:</strong> The certificate number and file will only appear
+        on the website product page if the certificate number field is filled in.
+    </div>
+
+    <h2>Compatibility</h2>
+    <p><span class="badge">Odoo 19.0</span></p>
+    <p>Works with both Community and Enterprise editions.</p>
+
+    <h2>Support</h2>
+    <p>
+        For technical support or inquiries, please contact the development team
+        at <strong>kindi.sa</strong>.
+    </p>
+</div>
+
+<!-- ==================== ARABIC SECTION ==================== -->
+<div id="section-ar" class="lang-section lang-ar">
+
+    <img src="banner.png" alt="موديول اعتماد البرنامج السياحي" class="banner">
+
+    <h1>اعتماد البرنامج السياحي</h1>
+
+    <div class="highlight">
+        <h3>الوصف</h3>
         <p>
             تطبيق متخصص لإدارة وعرض اعتمادات البرامج السياحية في متجرك الإلكتروني.
             يتيح لك إضافة أرقام الاعتماد وملفات PDF للشهادات وعرضها بشكل احترافي للعملاء.
         </p>
     </div>
 
-    <h2>✨ الميزات الرئيسية</h2>
-    
+    <h2>الميزات الرئيسية</h2>
+
     <div class="feature">
-        <h3>📊 في لوحة التحكم</h3>
+        <h3>في لوحة التحكم</h3>
         <ul>
             <li>إضافة رقم اعتماد البرنامج السياحي لكل منتج</li>
-            <li>رفع ملف PDF لشهادة الاعتماد</li>
+            <li>رفع ملف PDF أو صورة لشهادة الاعتماد</li>
             <li>واجهة سهلة الاستخدام ومتكاملة مع نموذج المنتج</li>
+            <li>تبويب جديد مخصص في نموذج المنتج</li>
         </ul>
     </div>
 
     <div class="feature">
-        <h3>🌐 في الموقع الإلكتروني</h3>
+        <h3>في الموقع الإلكتروني</h3>
         <ul>
-            <li>عرض معلومات الاعتماد تحت عنوان المنتج</li>
-            <li>عرض معلومات الاعتماد في قسم المعلومات التفصيلية</li>
-            <li>إمكانية تحميل ملف PDF عند الضغط على رقم الاعتماد</li>
+            <li>عرض معلومات الاعتماد في صفحة المنتج</li>
+            <li>النقر على رقم الاعتماد يفتح نافذة عرض</li>
+            <li>يدعم مستندات PDF وملفات الصور</li>
             <li>تصميم احترافي ومتجاوب مع جميع الأجهزة</li>
+            <li>دعم التخطيط من اليمين لليسار (العربية) ومن اليسار لليمين (الإنجليزية)</li>
         </ul>
     </div>
 
-    <h2>📥 التثبيت</h2>
+    <div class="feature">
+        <h3>الأمان والجودة</h3>
+        <ul>
+            <li>عارض آمن ضد ثغرات XSS باستخدام DOM APIs آمنة</li>
+            <li>التحقق من صحة روابط ملفات الشهادات</li>
+            <li>مبني وفق أنماط Odoo 19 الحديثة (publicWidget)</li>
+            <li>دعم كامل ثنائي اللغة (عربي وإنجليزي)</li>
+        </ul>
+    </div>
+
+    <h2>التثبيت</h2>
     <ol>
-        <li>انسخ المجلد إلى مجلد addons في Odoo</li>
+        <li>انسخ مجلد الموديول إلى مجلد addons في Odoo</li>
         <li>أعد تشغيل خادم Odoo</li>
         <li>حدّث قائمة التطبيقات</li>
         <li>ابحث عن "اعتماد البرنامج السياحي" وقم بتثبيته</li>
     </ol>
 
-    <h2>🚀 كيفية الاستخدام</h2>
+    <h2>كيفية الاستخدام</h2>
     <ol>
-        <li>اذهب إلى المبيعات > المنتجات</li>
+        <li>اذهب إلى المبيعات &gt; المنتجات</li>
         <li>افتح المنتج المطلوب</li>
         <li>اذهب إلى تبويب "اعتماد البرنامج السياحي"</li>
         <li>أدخل رقم الاعتماد وارفع ملف PDF</li>
         <li>احفظ التغييرات</li>
+        <li>زُر صفحة المنتج على الموقع لرؤية الشهادة</li>
     </ol>
 
-    <div class="highlight">
-        <h3>💡 ملاحظة</h3>
-        <p>
-            يتوافق التطبيق مع Odoo 14.0 وما فوق، ويعمل مع جميع الإصدارات الحديثة من Community و Enterprise.
-        </p>
+    <div class="info-box">
+        <strong>ملاحظة:</strong> سيظهر رقم الاعتماد والملف في صفحة المنتج على الموقع
+        فقط إذا تم تعبئة حقل رقم الاعتماد.
     </div>
 
-    <h2>📞 الدعم</h2>
+    <h2>التوافق</h2>
+    <p><span class="badge">Odoo 19.0</span></p>
+    <p>يعمل مع نسخة Community و Enterprise.</p>
+
+    <h2>الدعم</h2>
     <p>
-        للحصول على الدعم الفني أو لأي استفسارات، يرجى التواصل مع فريق التطوير.
+        للحصول على الدعم الفني أو لأي استفسارات، يرجى التواصل مع فريق التطوير
+        عبر <strong>kindi.sa</strong>.
     </p>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>Developed by <strong>Kindi</strong> | kindi.sa</p>
+</div>
+
+<!-- Language Toggle Script -->
+<script>
+    function switchLang(lang) {
+        document.getElementById('section-en').classList.toggle('active', lang === 'en');
+        document.getElementById('section-ar').classList.toggle('active', lang === 'ar');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    }
+</script>
+
 </body>
 </html>

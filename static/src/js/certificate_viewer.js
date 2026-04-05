@@ -1,107 +1,193 @@
-/**
- * Tourism Certificate Viewer
- * Opens certificate PDF/image in a modal when clicking on certificate number
- */
+/** @odoo-module **/
 
-document.addEventListener('DOMContentLoaded', function() {
-    initCertificateViewer();
+import publicWidget from "@web/legacy/js/public/public_widget";
+import { _t } from "@web/core/l10n/translation";
+
+publicWidget.registry.TourismCertificateViewer = publicWidget.Widget.extend({
+    selector: '.tourism-certificate-info',
+    events: {
+        'click .tourism-cert-link': '_onCertClick',
+    },
+
+    /**
+     * @override
+     */
+    start() {
+        this._modalOverlay = null;
+        this._boundEscHandler = this._onEscKey.bind(this);
+        return this._super(...arguments);
+    },
+
+    /**
+     * @override
+     */
+    destroy() {
+        this._closeModal();
+        this._super(...arguments);
+    },
+
+    // -------------------------------------------------------------------------
+    // Handlers
+    // -------------------------------------------------------------------------
+
+    /**
+     * Handle click on certificate link - opens modal viewer
+     * @param {Event} ev
+     */
+    _onCertClick(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        const link = ev.currentTarget;
+        const certUrl = link.dataset.certUrl;
+        const certName = link.dataset.certName || 'certificate';
+        const certNumber = link.dataset.certNumber || '';
+
+        if (!certUrl || !certUrl.startsWith('/web/content/')) {
+            console.error('Invalid certificate URL');
+            return;
+        }
+
+        this._openModal(certUrl, certName, certNumber);
+    },
+
+    // -------------------------------------------------------------------------
+    // Private
+    // -------------------------------------------------------------------------
+
+    /**
+     * Detect if filename refers to an image
+     * @param {string} filename
+     * @returns {boolean}
+     */
+    _isImage(filename) {
+        const ext = filename.split('.').pop().toLowerCase();
+        return ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext);
+    },
+
+    /**
+     * Build and open the certificate modal using safe DOM APIs
+     * @param {string} url
+     * @param {string} filename
+     * @param {string} certNumber
+     */
+    _openModal(url, filename, certNumber) {
+        // Close any existing modal
+        this._closeModal();
+
+        const isImage = this._isImage(filename);
+
+        // Build overlay
+        const overlay = document.createElement('div');
+        overlay.className = 'cert-modal-overlay';
+
+        // Build modal content container
+        const modalContent = document.createElement('div');
+        modalContent.className = 'cert-modal-content';
+
+        // Build header
+        const header = document.createElement('div');
+        header.className = 'cert-modal-header';
+
+        const title = document.createElement('span');
+        title.className = 'cert-modal-title';
+        title.textContent = certNumber
+            ? `${_t("Tourism Certificate")} - ${certNumber}`
+            : _t("Tourism Certificate");
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'cert-modal-close';
+        closeBtn.setAttribute('aria-label', _t("Close"));
+        closeBtn.textContent = '\u00D7';
+        closeBtn.addEventListener('click', () => this._closeModal());
+
+        header.appendChild(title);
+        header.appendChild(closeBtn);
+        modalContent.appendChild(header);
+
+        // Build content area
+        if (isImage) {
+            const imageWrapper = document.createElement('div');
+            imageWrapper.className = 'cert-modal-body';
+
+            const img = document.createElement('img');
+            img.className = 'cert-modal-image';
+            img.alt = _t("Tourism Certificate");
+            img.src = url;
+            img.addEventListener('error', () => {
+                img.alt = _t("Error loading image");
+                img.src = '/web/static/img/placeholder.png';
+            });
+
+            // Loading spinner
+            const spinner = document.createElement('div');
+            spinner.className = 'cert-modal-loading';
+            spinner.textContent = _t("Loading...");
+            imageWrapper.appendChild(spinner);
+
+            img.addEventListener('load', () => {
+                spinner.remove();
+            });
+
+            imageWrapper.appendChild(img);
+            modalContent.appendChild(imageWrapper);
+        } else {
+            // PDF or other document
+            const spinner = document.createElement('div');
+            spinner.className = 'cert-modal-loading';
+            spinner.textContent = _t("Loading document...");
+            modalContent.appendChild(spinner);
+
+            const iframe = document.createElement('iframe');
+            iframe.className = 'cert-modal-iframe';
+            iframe.title = _t("Tourism Certificate");
+            iframe.src = url;
+            iframe.addEventListener('load', () => {
+                spinner.remove();
+            });
+
+            modalContent.appendChild(iframe);
+        }
+
+        overlay.appendChild(modalContent);
+
+        // Close on overlay background click
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                this._closeModal();
+            }
+        });
+
+        // Close on ESC key
+        document.addEventListener('keydown', this._boundEscHandler);
+
+        // Add to DOM
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+        this._modalOverlay = overlay;
+    },
+
+    /**
+     * Close and clean up the modal
+     */
+    _closeModal() {
+        if (this._modalOverlay) {
+            this._modalOverlay.remove();
+            this._modalOverlay = null;
+            document.body.style.overflow = '';
+            document.removeEventListener('keydown', this._boundEscHandler);
+        }
+    },
+
+    /**
+     * Handle ESC key press
+     * @param {KeyboardEvent} ev
+     */
+    _onEscKey(ev) {
+        if (ev.key === 'Escape') {
+            this._closeModal();
+        }
+    },
 });
 
-// Also initialize after Odoo loads dynamically
-if (typeof odoo !== 'undefined') {
-    document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(initCertificateViewer, 500);
-    });
-}
-
-function initCertificateViewer() {
-    // Find all certificate links
-    var certLinks = document.querySelectorAll('.tourism-cert-link');
-    
-    certLinks.forEach(function(link) {
-        // Remove existing listeners to prevent duplicates
-        link.removeEventListener('click', handleCertClick);
-        link.addEventListener('click', handleCertClick);
-    });
-}
-
-function handleCertClick(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    var link = e.currentTarget;
-    var certUrl = link.getAttribute('data-cert-url');
-    var certName = link.getAttribute('data-cert-name') || 'certificate';
-    var certNumber = link.getAttribute('data-cert-number') || '';
-    
-    if (!certUrl) {
-        console.error('No certificate URL found');
-        return;
-    }
-    
-    openCertificateModal(certUrl, certName, certNumber);
-}
-
-function openCertificateModal(url, filename, certNumber) {
-    // Get file extension
-    var ext = filename.split('.').pop().toLowerCase();
-    var isImage = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext);
-    
-    // Create modal overlay
-    var overlay = document.createElement('div');
-    overlay.className = 'cert-modal-overlay';
-    overlay.id = 'cert-modal-overlay';
-    
-    // Create modal content
-    var modalHtml = '<div class="cert-modal-content">';
-    modalHtml += '<div class="cert-modal-header">';
-    modalHtml += '<span class="cert-modal-title">شهادة الاعتماد السياحي' + (certNumber ? ' - ' + certNumber : '') + '</span>';
-    modalHtml += '<button class="cert-modal-close" onclick="closeCertificateModal()">&times;</button>';
-    modalHtml += '</div>';
-    
-    if (isImage) {
-        modalHtml += '<div style="padding: 20px; text-align: center; background: #f5f5f5;">';
-        modalHtml += '<img src="' + url + '" class="cert-modal-image" alt="شهادة الاعتماد" onerror="this.onerror=null; this.src=\'/web/static/img/placeholder.png\'; this.alt=\'خطأ في تحميل الصورة\';">';
-        modalHtml += '</div>';
-    } else {
-        // PDF or other document
-        modalHtml += '<iframe src="' + url + '" class="cert-modal-iframe"></iframe>';
-    }
-    
-    modalHtml += '</div>';
-    
-    overlay.innerHTML = modalHtml;
-    
-    // Close on overlay click
-    overlay.addEventListener('click', function(e) {
-        if (e.target === overlay) {
-            closeCertificateModal();
-        }
-    });
-    
-    // Close on ESC key
-    document.addEventListener('keydown', handleEscKey);
-    
-    // Add to body
-    document.body.appendChild(overlay);
-    document.body.style.overflow = 'hidden';
-}
-
-function closeCertificateModal() {
-    var overlay = document.getElementById('cert-modal-overlay');
-    if (overlay) {
-        overlay.remove();
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', handleEscKey);
-    }
-}
-
-function handleEscKey(e) {
-    if (e.key === 'Escape') {
-        closeCertificateModal();
-    }
-}
-
-// Make functions globally available
-window.openCertificateModal = openCertificateModal;
-window.closeCertificateModal = closeCertificateModal;
+export default publicWidget.registry.TourismCertificateViewer;

@@ -1,0 +1,113 @@
+# Translation of Odoo Server.
+# This file contains the translation template for the tourism_certificate module.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: tourism_certificate
+#: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_number
+msgid "Tourism Certificate Number"
+msgstr ""
+
+#. module: tourism_certificate
+#: model:ir.model.fields,help:tourism_certificate.field_product_template__tourism_certificate_number
+msgid "Certificate number issued by the Tourism Authority"
+msgstr ""
+
+#. module: tourism_certificate
+#: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_pdf
+msgid "Certificate File"
+msgstr ""
+
+#. module: tourism_certificate
+#: model:ir.model.fields,help:tourism_certificate.field_product_template__tourism_certificate_pdf
+msgid "PDF file or image of the certificate"
+msgstr ""
+
+#. module: tourism_certificate
+#: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_pdf_name
+msgid "File Name"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Tourism Certificate"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Certificate Information"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Enter certificate number"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Notes"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Information"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Enter the certificate number issued by the Ministry of Tourism"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Upload a PDF or image file of the certificate"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "The certificate number will appear on the product page on the website"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_template_tourism_form
+msgid "Clicking the number will open a window to view the file"
+msgstr ""
+
+#. module: tourism_certificate
+#: model_terms:ir.ui.view,arch_db:tourism_certificate.product_tourism_certificate_display
+msgid "Tourism Certificate: "
+msgstr ""
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Close"
+msgstr ""
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Error loading image"
+msgstr ""
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Loading..."
+msgstr ""
+
+#. module: tourism_certificate
+#: code:addons/tourism_certificate/static/src/js/certificate_viewer.js:0
+#, python-format
+msgid "Loading document..."
+msgstr ""
