@@ -8,7 +8,7 @@
                     <t t-if="product.tourism_certificate_pdf">
                         <a href="#"
                            class="tourism-cert-link text-primary"
-                           t-attf-data-cert-url="/web/content/product.template/#{product.product_tmpl_id.id}/tourism_certificate_pdf/#{product.tourism_certificate_pdf_name or 'certificate'}"
+                           t-attf-data-cert-url="/web/content/product.template/#{product.id}/tourism_certificate_pdf/#{product.tourism_certificate_pdf_name or 'certificate'}"
                            t-att-data-cert-name="product.tourism_certificate_pdf_name or 'certificate.pdf'"
                            t-att-data-cert-number="product.tourism_certificate_number">
                             <i class="fa fa-certificate"/>

@@ -8,7 +8,7 @@ class ProductTemplate(models.Model):
 
     tourism_certificate_number = fields.Char(
         string='Tourism Certificate Number',
-        help='Certificate number issued by the Tourism Authority',
+        help='Certificate number issued by the Ministry of Tourism',
     )
 
     tourism_certificate_pdf = fields.Binary(

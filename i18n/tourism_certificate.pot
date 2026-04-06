@@ -20,7 +20,7 @@ msgstr ""
 
 #. module: tourism_certificate
 #: model:ir.model.fields,help:tourism_certificate.field_product_template__tourism_certificate_number
-msgid "Certificate number issued by the Tourism Authority"
+msgid "Certificate number issued by the Ministry of Tourism"
 msgstr ""
 
 #. module: tourism_certificate

@@ -22,8 +22,8 @@ msgstr "رقم اعتماد البرنامج السياحي"
 
 #. module: tourism_certificate
 #: model:ir.model.fields,help:tourism_certificate.field_product_template__tourism_certificate_number
-msgid "Certificate number issued by the Tourism Authority"
-msgstr "رقم الاعتماد الصادر من هيئة السياحة"
+msgid "Certificate number issued by the Ministry of Tourism"
+msgstr "رقم الاعتماد الصادر من وزارة السياحة"
 
 #. module: tourism_certificate
 #: model:ir.model.fields,field_description:tourism_certificate.field_product_template__tourism_certificate_pdf
