@@ -96,4 +96,4 @@
 LGPL-3
 
 ## المؤلف
-شركتك - Your Company
+Kindi
