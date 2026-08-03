@@ -25,8 +25,8 @@ Features:
 - عند الضغط على الرقم يظهر الملف في نافذة
 - دعم ثنائي اللغة (عربي وإنجليزي)
     """,
-    'author': 'Kindi',
-    'website': 'https://kindi.sa',
+    'author': 'AlKindy — مؤسسة مغامرة السفر للسياحة',
+    'website': 'https://alkindy.tech',
     'depends': ['product', 'website_sale'],
     'data': [
         'views/product_template_views.xml',

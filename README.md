@@ -1,4 +1,13 @@
-# اعتماد البرنامج السياحي - Odoo Module
+# اعتماد البرنامج السياحي | Tourism Certificate
+
+> مشروع مفتوح المصدر من **[الكِندِي OSS](https://github.com/AlKindy-OSS)** —
+> مشاريع المصدر المفتوح لـ[الكِندِي](https://alkindy.tech)، مسارِ تقنية المعلومات
+> في مؤسسة مغامرة السفر للسياحة (س.ت 4030503129)، جدة، السعودية.
+>
+> An open source project by **AlKindy OSS** — the open source projects of **AlKindy**,
+> the IT division of مؤسسة مغامرة السفر للسياحة (Saudi CR 4030503129), Jeddah, Saudi Arabia.
+
+---
 
 ## الوصف
 هذا التطبيق يضيف إمكانية إدارة وعرض اعتمادات البرامج السياحية للمنتجات في Odoo.
